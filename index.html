@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://kit.fontawesome.com/cd325d4371.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrapper">
+    <header>
+      <h1>Contact Us</h1>
+      <p>Tell us how we can help you. We reply to most messages within 24 hours.</p>
+    </header>
+
+    <div class="grid">
+      <div class="info">
+        <section>
+          <i class="fa fa-map-marker"></i>
+          <h2>Address</h2>
+          <address>Ad Haqi<br>Mekele, Tigray, Ethiopia</address>
+        </section>
+        <section>
+          <i class="fa fa-phone"></i>
+          <h2>Phone</h2>
+          <p><a href="tel:+251900000000">+251 90 000 0000</a></p>
+        </section>
+        <section>
+          <i class="fa fa-envelope"></i>
+          <h2>Email</h2>
+          <p><a href="mailto:info@example.com">info@example.com</a></p>
+        </section>
+        <nav class="social" aria-label="Social media">
+          <a href="#"><i class="fa fa-facebook-f"></i></a>
+          <a href="#"><i class="fa fa-instagram"></i></a>
+          <a href="#"><i class="fa fa-whatsapp"></i></a>
+          <a href="#"><i class="fa fa-twitter"></i></a>
+        </nav>
+      </div>
+
+      <form id="contactForm" novalidate>
+        <div class="fields">
+          <div class="field">
+            <input id="name" name="name" type="text" placeholder=" " required autocomplete="name">
+            <label for="name">Full Name *</label>
+          </div>
+          <div class="field">
+            <input id="email" name="email" type="email" placeholder=" " required autocomplete="email">
+            <label for="email">Email *</label>
+          </div>
+          <div class="field">
+            <textarea id="message" name="message" placeholder=" " required minlength="10"></textarea>
+            <label for="message">Message *</label>
+          </div>
+        </div>
+        <button type="submit">Send Message</button>
+        <p id="status" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const statusEl = document.getElementById('status');
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      if(!form.checkValidity()){
+        statusEl.textContent = "Please fill all required fields correctly.";
+        statusEl.style.color = "#ff6b6b";
+        return;
+      }
+      statusEl.textContent = "Sending…";
+      statusEl.style.color = "#94a3b8";
+
+      const data = Object.fromEntries(new FormData(form).entries());
+      try{
+        await new Promise(r=>setTimeout(r,900)); // demo delay
+        statusEl.textContent = "Message sent successfully!";
+        statusEl.style.color = "#22c55e";
+        form.reset();
+      }catch(err){
+        statusEl.textContent = "Failed to send. Try again.";
+        statusEl.style.color = "#f87171";
+      }
+    });
+  </script>
+</body>
+</html>
